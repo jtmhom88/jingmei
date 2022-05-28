@@ -13,7 +13,7 @@ then
 else
   echo "$SERVICE is not running"
   echo "start job..."
-  pushd /root/jingmei/
+  pushd /home/jupyter/jingmei/
   bash -x run_collector_job.sh > /tmp/collector.job.log  2>&1
 fi
 
