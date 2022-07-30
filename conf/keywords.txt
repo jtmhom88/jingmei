@@ -27,6 +27,7 @@ bull
 business
 bust
 buy
+caps
 capital
 capitulation
 cash

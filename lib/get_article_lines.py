@@ -30,7 +30,7 @@ def aria2_wsj(source,url):
 		raise RuntimeError('ERROR: file has bad name: '+myfile)
 		return(-2)
 
-	if source == 'wsj' or source == 'moneybeat':
+	if re.search('wsj',source) or source == 'moneybeat':
 		time.sleep(random.randint(0,11))
 		myfile=url
 		#os.system('wget -x --load-cookies ../lib/cookies.txt '+url)

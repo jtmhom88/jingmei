@@ -52,26 +52,23 @@ if __name__ == '__main__':
 	#	insert_url(conn, k, article_list[k][0], article_list[k][1])
 
 	#Get un-downloaded articles
-	#relevant_article_list = get_urls_with_codes(conn, 0)
 	relevant_article_list = []
+	relevant_article_list = get_urls_with_codes(conn, 0)
 
 	#Add articles with error "IncompleteRead"
-	relevant_article_list.extend(get_urls_with_codes(conn, 13))
+	#relevant_article_list.extend(get_urls_with_codes(conn, 13))
 
 	#Add articles with error "timeout"
-	relevant_article_list.extend(get_urls_with_codes(conn, 10))
+	#relevant_article_list.extend(get_urls_with_codes(conn, 10))
 
 	#Add articles with other socket error
-	relevant_article_list.extend(get_urls_with_codes(conn, 15))
+	#relevant_article_list.extend(get_urls_with_codes(conn, 15))
 
 	#Add articles with URLError
-	relevant_article_list.extend(get_urls_with_codes(conn, 11))
+	#relevant_article_list.extend(get_urls_with_codes(conn, 11))
 
 	#Add articles with HTTPError
-	relevant_article_list.extend(get_urls_with_codes(conn, 12))
-
-	#Get un-downloaded articles
-	relevant_article_list = get_urls_with_codes(conn, 0)
+	#relevant_article_list.extend(get_urls_with_codes(conn, 12))
 
 	for j in relevant_article_list:
 		pprint.pprint(j)
