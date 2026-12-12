@@ -23,6 +23,22 @@ print "$host $user $anshobango $database \n";
 my $key_file = "./conf/keywords.txt";
 open(my $fh, $key_file) || die "Cannot read $key_file\n";;
 my @keywords;
+# Read keywords.txt one line at a time and decide how strictly each
+# keyword should match:
+#
+# 1. Line starts with "=" (e.g. "=ai") -> STRICT, whole word only.
+#    The word after the "=" matches only when it stands on its own:
+#    the characters just before and after it must not be letters or
+#    digits. So "...-ai-stocks..." counts, but "again", "raises" and
+#    "daily" do not.
+#
+# 2. Any other line (e.g. "bank") -> LOOSE, match anywhere, even inside
+#    a longer word ("banking", "bankrupt"). This is how every keyword
+#    worked before the "=" option existed.
+#
+# Each keyword is stored as a ready-made search pattern. \Q...\E makes
+# Perl treat the word as literal text, not regex symbols (a safety
+# measure; the keywords are plain words anyway).
 while (my $row = <$fh>) {
   #print $row;
   chomp($row);
