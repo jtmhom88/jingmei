@@ -55,7 +55,7 @@ my $dbh = DBI->connect(
 # Get article urls
 my $table = 'article_urls';
 
-my $sql = "SELECT * from $database.$table where insert_date > DATE_SUB(NOW(), INTERVAL 3 DAY) ";
+my $sql = "SELECT * from $database.$table where insert_date > DATE_SUB(NOW(), INTERVAL 4 DAY) ";
 
 my $sth = $dbh->prepare($sql)
     || die "$DBI::errstr";
@@ -86,7 +86,7 @@ if ($sth->rows < 0) {
 			foreach my $cw (@crypto) {
 			  if ($url =~ /$cw/) {		
 			    #print "Found: $cw in $url\n";
-			    $relevancy{$idx}=0;
+			    #$relevancy{$idx}=0;
 			    $crypto_flag{$idx}++;
 			  }
 			}

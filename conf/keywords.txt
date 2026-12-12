@@ -15,6 +15,7 @@ bargain
 bear
 beat
 biotech
+bitcoin
 bond
 bonds
 boom
@@ -46,6 +47,7 @@ crash
 credit
 crisis
 crude
+crypto
 danger
 data
 deal
