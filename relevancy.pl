@@ -26,9 +26,12 @@ my @keywords;
 while (my $row = <$fh>) {
   #print $row;
   chomp($row);
-  if ($row =~ m/(\w+)/) {
+  if ($row =~ m/^\s*=(\w+)/) {
+    # "=ai" -> whole word only (not inside "again", "raises", ...)
+    push(@keywords, qr/(?<![a-z0-9])\Q$1\E(?![a-z0-9])/);
+  } elsif ($row =~ m/(\w+)/) {
     #print "match $1\n";
-    push(@keywords,$1);
+    push(@keywords, qr/\Q$1\E/);
   };
 };
 

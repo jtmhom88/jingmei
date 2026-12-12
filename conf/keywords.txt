@@ -219,3 +219,4 @@ yellen
 yen
 yuan
 Zcash
+=ai
